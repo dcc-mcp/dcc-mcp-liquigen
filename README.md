@@ -61,10 +61,12 @@ dcc-mcp-liquigen-launch --executable <ABSOLUTE-LIQUIGEN-EXE> `
 
 `DCC_MCP_LIQUIGEN_COMMAND_HOOK_DLL` can also select the hook for an attached
 instance. Pass the detected application version with `--version`, or set
-`DCC_MCP_LIQUIGEN_VERSION`. Public packages do not include native bridge binaries;
-see [distribution](docs/distribution.md) for build profiles.
+`DCC_MCP_LIQUIGEN_VERSION`. The PyPI 0.3.0 wheel includes the
+`liquigen-project` skill, but not the two repository-root Unreal receiver
+skills or native bridge binaries. See
+[distribution](docs/distribution.md) for source and local bundle contents.
 
-Use `dcc-mcp-cli list`, then `search`, `describe` and `call` to discover tools.
+Use `dccmcp list`, then `search`, `describe` and `call` to discover tools.
 The optional `dcc-mcp-liquigen-menu` command provides an external companion menu
 for a bound instance; it is not a native LiquiGen menu.
 

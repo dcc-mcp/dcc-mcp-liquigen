@@ -3,6 +3,11 @@
 Supply your own installed LiquiGen presets and exported files. Examples write
 to new output locations; no vendor assets are bundled.
 
+These Unreal receiver skills are repository-root source files and are not in
+the PyPI 0.3.0 adapter wheel. The locally built Windows bundle includes them
+under `ue58_receiver/skills`; obtaining and loading them into an Unreal adapter
+is a separate step. Their presence does not establish a working host setup.
+
 | Example | Result | Entry point |
 |---|---|---|
 | Export preparation | A new project with a VAT or Alembic mesh exporter | `prepare_unreal_water_project` in the `liquigen-project` skill |
