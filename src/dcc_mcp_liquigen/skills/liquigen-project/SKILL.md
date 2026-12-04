@@ -5,7 +5,7 @@ description: >-
   node schemas and presets, compile replayable liquid recipes, and validate
   LiquiGen exports for Unreal handoff.
 license: MIT
-compatibility: "Python 3.9+, LiquiGen version-advisory interface probing, dcc-mcp-core 0.20.22+"
+compatibility: "Python 3.9+, LiquiGen version-advisory interface probing, dcc-mcp-core 0.22.2+"
 allowed-tools: "python"
 metadata:
   dcc-mcp:
