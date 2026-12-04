@@ -37,11 +37,40 @@ interfaces return a compatibility error; this is not a vendor-supported SDK.
 
 ## Install and run
 
-Install LiquiGen separately, then install the adapter:
+Install the official `dccmcp` CLI from the
+[CLI repository](https://github.com/dcc-mcp/dcc-mcp-cli). It is the standard
+install, discovery, skill-loading and tool-call surface; `dcc-mcp-cli` remains
+only the compatibility alias for existing automation. Review the installer
+before running it, then confirm the executable:
+
+```sh
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
+dccmcp --version
+```
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+dccmcp --version
+```
+
+Package managers are also supported: `winget install --id DccMcp.DccMcpCli --exact`
+on Windows and `brew tap dcc-mcp/tap && brew install dccmcp` on macOS. See the
+CLI repository for release assets and platform details.
+
+Install LiquiGen separately, then install the adapter wheel:
 
 ```powershell
 uv tool install dcc-mcp-liquigen
 ```
+
+`dccmcp install --dcc-type liquigen` creates an installation plan, but the
+bundled catalog in CLI v0.23.3 pins the 0.1.0 wheel. Review the selected source
+and version before executing that plan; [install.md](install.md) describes the
+CLI-first setup and the limited source-install fallback.
 
 Attach to a running LiquiGen instance:
 
@@ -66,7 +95,10 @@ instance. Pass the detected application version with `--version`, or set
 skills or native bridge binaries. See
 [distribution](docs/distribution.md) for source and local bundle contents.
 
-Use `dccmcp list`, then `search`, `describe` and `call` to discover tools.
+With a bound LiquiGen instance, use `dccmcp list`, then `search`, `describe`
+and `call` to discover and invoke tools. Load the packaged skill with
+`dccmcp load-skill liquigen-project --dcc-type liquigen` when the CLI source
+provides that entry; see the CLI catalog for the exact slug and version.
 The optional `dcc-mcp-liquigen-menu` command provides an external companion menu
 for a bound instance; it is not a native LiquiGen menu.
 
