@@ -50,14 +50,14 @@ jobs:
       - run: python -m twine check dist/*
 
   native-windows:
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - name: Configure native bridges
         run: |
-          cmake -S native/liquigen-uia-bridge -B build-uia -A x64
-          cmake -S native/liquigen-command-bridge -B build-command -A x64
+          cmake -S native/liquigen-uia-bridge -B build-uia -G "Visual Studio 17 2022" -A x64
+          cmake -S native/liquigen-command-bridge -B build-command -G "Visual Studio 17 2022" -A x64
       - name: Build native bridges
         run: |
           cmake --build build-uia --config Release
