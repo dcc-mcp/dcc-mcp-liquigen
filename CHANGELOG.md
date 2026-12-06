@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.3.1](https://github.com/dcc-mcp/dcc-mcp-liquigen/compare/v0.3.0...v0.3.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* require DCC-MCP Core 0.22.2 ([41f5272](https://github.com/dcc-mcp/dcc-mcp-liquigen/commit/41f5272464c5d0e036e12336234fd2f53bf8d6e5))
+
+
+### Documentation
+
+* clarify LiquiGen distribution contents ([a451844](https://github.com/dcc-mcp/dcc-mcp-liquigen/commit/a451844d1fc4cd9316b59ce1dc348ae32b51eb9a))
+* refresh the generated DCC-MCP host matrix pointer ([22acb26](https://github.com/dcc-mcp/dcc-mcp-liquigen/commit/22acb26541f9fe3ce4b086ce6e350f709903b9c9))
+* refresh the generated DCC-MCP host matrix pointer ([97e36d1](https://github.com/dcc-mcp/dcc-mcp-liquigen/commit/97e36d1081e972f38065f790336970cb79330d8c))
+* refresh the generated DCC-MCP host matrix pointer ([#14](https://github.com/dcc-mcp/dcc-mcp-liquigen/issues/14)) ([50db929](https://github.com/dcc-mcp/dcc-mcp-liquigen/commit/50db929dde0e8f8ab320a94843ed17761990f40f))
+* standardize CLI setup and raise Core baseline ([92d640b](https://github.com/dcc-mcp/dcc-mcp-liquigen/commit/92d640b4a20ea604ea67b44bc2497aba28b1deef))
+* standardize CLI setup and raise Core baseline ([1ab1e51](https://github.com/dcc-mcp/dcc-mcp-liquigen/commit/1ab1e51fadd090ca17a6c1fc3c3b795538e4bcdc))
+
 ## [0.3.0](https://github.com/dcc-mcp/dcc-mcp-liquigen/compare/v0.2.0...v0.3.0) (2026-10-09)
 
 
