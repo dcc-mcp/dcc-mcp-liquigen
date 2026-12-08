@@ -77,15 +77,16 @@ def test_tool_command_is_shell_free_and_cannot_select_an_unlisted_tool(tmp_path:
         inspector=FakeInspector(executable),
     )
 
+    cli_path = Path("/tools/dcc-mcp-cli")
     command = build_tool_command(
         session,
         action_id="bridge.plan_chain_burst",
         arguments={"burst_count": 5},
-        cli_path=Path("C:/tools/dcc-mcp-cli.exe"),
+        cli_path=cli_path,
     )
 
     assert command == [
-        "C:\\tools\\dcc-mcp-cli.exe",
+        str(cli_path),
         "--output",
         "json",
         "--non-interactive",
@@ -101,7 +102,7 @@ def test_tool_command_is_shell_free_and_cannot_select_an_unlisted_tool(tmp_path:
             session,
             action_id="bridge.run_script",
             arguments={"script": "arbitrary"},
-            cli_path=Path("C:/tools/dcc-mcp-cli.exe"),
+            cli_path=cli_path,
         )
 
 
@@ -153,15 +154,16 @@ def test_menu_maps_path_fields_to_bounded_action_arguments(tmp_path: Path):
         project_path="C:/workspace/chain.liquigen",
         export_path="",
     ) == {"path": "C:/workspace/chain.liquigen", "limit": 200}
+    export_root = Path("/workspace/chain-burst")
     assert arguments_for_action(
         session,
         "bridge.build_chain_burst",
         project_path="C:/workspace/source.liquigen",
-        export_path="C:/workspace/chain-burst",
+        export_path=str(export_root),
     ) == {
         "source": "C:/workspace/source.liquigen",
-        "destination": "C:\\workspace\\chain-burst\\LiquiGen_ChainBurst_UE58.liquigen",
-        "output_directory": "C:\\workspace\\chain-burst\\exports",
+        "destination": str(export_root / "LiquiGen_ChainBurst_UE58.liquigen"),
+        "output_directory": str(export_root / "exports"),
         "burst_count": 5,
         "delay_seconds": 0.18,
         "spacing_m": 2.6,
