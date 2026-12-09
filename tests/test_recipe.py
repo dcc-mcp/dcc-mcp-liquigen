@@ -3,9 +3,10 @@ import pytest
 from dcc_mcp_liquigen.recipe import compile_liquid_chain_burst
 
 
-def test_compile_unreal_vat_chain_burst_is_replayable_and_showcase_ready() -> None:
+def test_compile_unreal_vat_chain_burst_is_replayable_and_showcase_ready(tmp_path) -> None:
+    output_directory = str(tmp_path / "exports" / "liquigen-chain")
     plan = compile_liquid_chain_burst(
-        output_directory="F:/exports/liquigen-chain",
+        output_directory=output_directory,
         burst_count=5,
         delay_seconds=0.18,
         spacing_m=2.6,
@@ -18,7 +19,7 @@ def test_compile_unreal_vat_chain_burst_is_replayable_and_showcase_ready() -> No
     assert plan["export"]["parameters"] == {
         "export_format": "Vertex Animated Texture",
         "vat_target_engine": "Unreal",
-        "directory": "F:\\exports\\liquigen-chain",
+        "directory": output_directory,
     }
     assert [step["index"] for step in plan["steps"]] == list(range(1, len(plan["steps"]) + 1))
     assert sum(step["node_type"] == "Node_Emitter" for step in plan["steps"]) == 5
@@ -43,8 +44,8 @@ def test_compile_unreal_vat_chain_burst_is_replayable_and_showcase_ready() -> No
         ({"output_directory": "relative/export"}, "output_directory"),
     ],
 )
-def test_chain_burst_recipe_rejects_ambiguous_or_unsafe_inputs(overrides, message):
-    arguments = {"output_directory": "F:/exports/liquigen-chain"}
+def test_chain_burst_recipe_rejects_ambiguous_or_unsafe_inputs(overrides, message, tmp_path):
+    arguments = {"output_directory": str(tmp_path / "exports" / "liquigen-chain")}
     arguments.update(overrides)
 
     with pytest.raises(ValueError, match=message):
