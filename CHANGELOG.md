@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0](https://github.com/dcc-mcp/dcc-mcp-liquigen/compare/v0.3.1...v0.4.0) (2026-12-12)
+
+
+### Features
+
+* refresh DCC Buddy branding for LiquiGen ([7f74a67](https://github.com/dcc-mcp/dcc-mcp-liquigen/commit/7f74a67f91b6eec5d070dcb2ce0f1e7b818e1cb5))
+* refresh DCC Buddy branding for LiquiGen ([299376f](https://github.com/dcc-mcp/dcc-mcp-liquigen/commit/299376fbad430c6f88e08f3c6f5fa31b8c5a1274))
+
 ## [0.3.1](https://github.com/dcc-mcp/dcc-mcp-liquigen/compare/v0.3.0...v0.3.1) (2026-12-06)
 
 
