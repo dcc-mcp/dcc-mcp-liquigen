@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dcc-mcp-liquigen"
 version = "0.3.1"
-description = "Transactional LiquiGen node graphs and Unreal export validation for DCC-MCP"
+description = "DCC Buddy for LiquiGen — Edit simulation graphs and validate Unreal exports through MCP"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
@@ -53,7 +53,7 @@ where = ["src"]
 include = ["dcc_mcp_liquigen*"]
 
 [tool.setuptools.package-data]
-dcc_mcp_liquigen = ["skills/**/*.md", "skills/**/*.yaml", "skills/**/*.py"]
+dcc_mcp_liquigen = ["dcc-buddy-liquigen.png", "skills/**/*.md", "skills/**/*.yaml", "skills/**/*.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

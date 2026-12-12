@@ -1,5 +1,10 @@
 # Install dcc-mcp-liquigen
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-liquigen-icon-dark.svg">
+  <img align="right" src="docs/assets/dcc-buddy-liquigen-icon.svg" width="32" height="32" alt="">
+</picture>
+
 Install the official `dccmcp` CLI from the
 [CLI release repository](https://github.com/dcc-mcp/dcc-mcp-cli). It is the
 standard discovery, skill-loading and call surface; `dcc-mcp-cli` remains only

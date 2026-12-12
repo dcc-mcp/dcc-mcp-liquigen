@@ -9,3 +9,9 @@
 *.jpeg binary
 *.webp binary
 *.ico binary
+
+# Keep the reviewed adapter SVG bytes stable across checkouts.
+/docs/assets/dcc-buddy-liquigen.svg text eol=lf
+/docs/assets/dcc-buddy-liquigen-dark.svg text eol=lf
+/docs/assets/dcc-buddy-liquigen-icon.svg text eol=lf
+/docs/assets/dcc-buddy-liquigen-icon-dark.svg text eol=lf
