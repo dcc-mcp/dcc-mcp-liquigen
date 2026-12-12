@@ -1,6 +1,6 @@
 """Exact-window companion menu for the external LiquiGen adapter.
 
-The companion owns its window and invokes only fixed DCC-MCP tool slugs.  It
+The companion owns its window and invokes only fixed DCC Buddy tool slugs.  It
 does not inject code into, subclass, or synthesize input for LiquiGen.
 """
 
@@ -27,7 +27,7 @@ class CompanionMenuError(RuntimeError):
 
 @dataclass(frozen=True)
 class CompanionAction:
-    """One fixed menu action backed by a typed DCC-MCP tool."""
+    """One fixed menu action backed by a typed DCC Buddy tool."""
 
     action_id: str
     label: str
@@ -112,10 +112,10 @@ def _canonical_instance_id(value: str) -> str:
     try:
         parsed = uuid.UUID(selected)
     except (AttributeError, ValueError) as error:
-        raise CompanionMenuError("DCC-MCP instance ID must be a full UUID") from error
+        raise CompanionMenuError("DCC Buddy instance ID must be a full UUID") from error
     canonical = str(parsed)
     if canonical != selected.casefold():
-        raise CompanionMenuError("DCC-MCP instance ID must use canonical UUID syntax")
+        raise CompanionMenuError("DCC Buddy instance ID must use canonical UUID syntax")
     return canonical
 
 
@@ -230,7 +230,7 @@ def arguments_for_action(
 
 
 def locate_dcc_mcp_cli(explicit: Optional[str] = None) -> Path:
-    """Resolve the installed DCC-MCP control-plane executable."""
+    """Resolve the installed DCC Buddy control-plane executable."""
 
     candidates = []
     if explicit:
@@ -248,7 +248,7 @@ def locate_dcc_mcp_cli(explicit: Optional[str] = None) -> Path:
             continue
         if resolved.is_file():
             return resolved
-    raise CompanionMenuError("dcc-mcp-cli was not found; install the matching DCC-MCP runtime")
+    raise CompanionMenuError("dcc-mcp-cli was not found; install the matching DCC Buddy runtime")
 
 
 def run_tool_action(
@@ -296,10 +296,10 @@ def run_tool_action(
             creationflags=creation_flags,
         )
     except (OSError, subprocess.TimeoutExpired) as error:
-        raise CompanionMenuError("DCC-MCP menu action could not complete") from error
+        raise CompanionMenuError("DCC Buddy menu action could not complete") from error
     output = completed.stdout.strip() or completed.stderr.strip()
     if completed.returncode != 0:
-        raise CompanionMenuError(output or f"DCC-MCP menu action failed ({completed.returncode})")
+        raise CompanionMenuError(output or f"DCC Buddy menu action failed ({completed.returncode})")
     return output
 
 
@@ -357,7 +357,13 @@ class CompanionMenuApplication:
         self._cli_path = cli_path
         self._busy = False
         self.root = tk.Tk()
-        self.root.title("DCC-MCP · LiquiGen")
+        self.root.title("DCC Buddy for LiquiGen")
+        try:
+            icon_path = Path(__file__).with_name("dcc-buddy-liquigen.png")
+            self._icon = tk.PhotoImage(master=self.root, file=str(icon_path))
+            self.root.iconphoto(False, self._icon)
+        except tk.TclError:
+            pass  # Retain the platform icon on older Tk builds.
         self.root.resizable(False, False)
         try:
             self.root.wm_attributes("-toolwindow", True)
@@ -374,7 +380,7 @@ class CompanionMenuApplication:
             )
         bridge_menu.add_separator()
         bridge_menu.add_command(label="Close Companion", command=self.root.destroy)
-        menu_bar.add_cascade(label="DCC-MCP", menu=bridge_menu)
+        menu_bar.add_cascade(label="DCC Buddy", menu=bridge_menu)
         self.root.configure(menu=menu_bar)
 
         frame = ttk.Frame(self.root, padding=10)
@@ -395,7 +401,7 @@ class CompanionMenuApplication:
         ttk.Entry(frame, width=58, textvariable=self.export_path).grid(
             row=4, column=0, columnspan=2, sticky="ew"
         )
-        self.status = tk.StringVar(value="Ready — choose an action from DCC-MCP")
+        self.status = tk.StringVar(value="Ready — choose an action from DCC Buddy")
         ttk.Label(frame, textvariable=self.status, wraplength=440).grid(
             row=5, column=0, columnspan=2, sticky="w", pady=(8, 0)
         )
@@ -416,7 +422,7 @@ class CompanionMenuApplication:
 
     def _start_action(self, action_id: str) -> None:
         if self._busy:
-            self.status.set("Another DCC-MCP action is still running")
+            self.status.set("Another DCC Buddy action is still running")
             return
         self._busy = True
         self.status.set(f"Running {action_id}…")

@@ -1,0 +1,42 @@
+{
+  "product": "DCC Buddy",
+  "host": "liquigen",
+  "source": "dcc-mcp/artwork",
+  "revision": "93d5f7b55ddb6877c1e3857d3e64252e6b17d667",
+  "version": "0.2.0-rc.1",
+  "manifest": "studio/adapters/manifest.json",
+  "manifestSha256": "29e3a18cd433cdf2c53e8a2fc39cbd134d61b2cbda1989c59490e35a804f4e74",
+  "assets": [
+    {
+      "path": "docs/assets/dcc-buddy-liquigen.svg",
+      "source": "studio/adapters/liquigen/lockup-light.svg",
+      "sha256": "99b360138d6e53dec47dd83644ee364b42d07dae293d08094a4c8f6e342a3ac4"
+    },
+    {
+      "path": "docs/assets/dcc-buddy-liquigen-dark.svg",
+      "source": "studio/adapters/liquigen/lockup-dark.svg",
+      "sha256": "3f022db571a5251f6bbf1cd5a365927dfdfdd8d203086520822435290be3b6f1"
+    },
+    {
+      "path": "docs/assets/dcc-buddy-liquigen-icon.svg",
+      "source": "studio/adapters/liquigen/icon-light.svg",
+      "sha256": "c7c5392fc310f7145bd8642ff662776fc82ee2c791392a4c3b1686d60a1a721c"
+    },
+    {
+      "path": "docs/assets/dcc-buddy-liquigen-icon-dark.svg",
+      "source": "studio/adapters/liquigen/icon-dark.svg",
+      "sha256": "c44821c50f7aea7a7f43a25f64c40db3057c2e5a904ef1a8e4fa3a839d20787d"
+    },
+    {
+      "path": "src/dcc_mcp_liquigen/dcc-buddy-liquigen.png",
+      "source": "studio/adapters/liquigen/icon-dark.svg",
+      "sourceSha256": "c44821c50f7aea7a7f43a25f64c40db3057c2e5a904ef1a8e4fa3a839d20787d",
+      "sha256": "6b3b9da31d17c9adfddbc3cd886301c945991f1837c35e693a7a1c82e5b5f172",
+      "render": {
+        "engine": "@resvg/resvg-js 2.6.2",
+        "width": 32,
+        "height": 32
+      }
+    }
+  ]
+}
