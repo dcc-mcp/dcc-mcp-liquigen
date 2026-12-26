@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/dcc-mcp/dcc-mcp-liquigen/compare/v0.4.0...v0.4.1) (2026-12-26)
+
+
+### Documentation
+
+* refresh the generated DCC Buddy host matrix pointer ([#23](https://github.com/dcc-mcp/dcc-mcp-liquigen/issues/23)) ([5db687e](https://github.com/dcc-mcp/dcc-mcp-liquigen/commit/5db687eb17d67c4c27e647dddc30e6cbe4019120))
+
 ## [0.4.0](https://github.com/dcc-mcp/dcc-mcp-liquigen/compare/v0.3.1...v0.4.0) (2026-12-12)
 
 
